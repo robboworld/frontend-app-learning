@@ -55,7 +55,7 @@
   "courseCelebration.certificateBody.notAvailable.endDate.v2": "Курс заканчивается {endDate} Итоговые оценки и все заработанные сертификаты будут доступны после {certAvailableDate}",
   "robbo.progress.certificateBody.notAvailable.noEndDate": "Итоговые оценки и все заработанные сертификаты будут доступны после окончания курса. Дата окончания пока не назначена.",
   "robbo.courseCelebration.certificateBody.notAvailable.noEndDate": "Итоговые оценки и все заработанные сертификаты будут доступны после окончания курса. Дата окончания пока не назначена.",
-  "tours.newUserModal.title": "{welcome} на курс {siteName}!",
+  "tours.newUserModal.title": "{welcome} на курс!",
   "tours.newUserModal.title.welcome": "Добро пожаловать",
   "robbo.header.studio.label": "Студия",
   "robbo.header.studio.aria": "Перейти в Студию",
@@ -71,5 +71,18 @@
   "robbo.verifiedTab.include.paidContent": "Все материалы курса, в том числе закрытые разделы и задания",
   "robbo.verifiedTab.include.certificate": "Сертификат о прохождении курса без доплаты",
   "robbo.verifiedTab.include.fullAccess": "Полный доступ ко всему курсу",
-  "robbo.verifiedTab.alreadyVerifiedBody.v2": "Все материалы курса открыты для вас."
+  "robbo.verifiedTab.alreadyVerifiedBody.v2": "Все материалы курса открыты для вас.",
+  "learning.logistration.alert": "Чтобы просмотреть содержание курса, {signIn} или {register}.",
+  "learning.logistration.login": "войдите",
+  "learning.logistration.register": "зарегистрируйтесь",
+  "robbo.logistration.signInSentence": "Войдите",
+  "learning.privateCourse.signInOrRegister": "{signIn} или {register}, а затем запишитесь на курс.",
+  "learning.enrollment.alert": "Чтобы видеть содержание, нужно записаться на курс.",
+  "learning.enrollment.enrollNow.Sentence": "Записаться",
+  "learning.enrollment.enrollNow.Inline": "Запишитесь на курс",
+  "learning.enrollment.success": "Вы записаны на курс!",
+  "alert.enroll": "— и откроются все его материалы.",
+  "robbo.outline.welcomeToCourse": "Добро пожаловать на курс «{title}»!",
+  "tours.newUserModal.body": "Давайте проведём короткий тур, чтобы вы могли извлечь максимум пользы из курса.",
+  "tours.outlineCheckpoint.body": "Ниже — список разделов курса. Откройте любой из них, чтобы начать."
 }

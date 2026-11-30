@@ -60,7 +60,7 @@ const PrivateCourseAlert = ({ payload }) => {
       style={{ textDecoration: 'underline' }}
       destination={`${getLoginRedirectUrl(global.location.href)}`}
     >
-      {intl.formatMessage(genericMessages.signInSentenceCase)}
+      {intl.formatMessage(genericMessages.signInStartOfSentence)}
     </Hyperlink>
   );
 
@@ -84,7 +84,7 @@ const PrivateCourseAlert = ({ payload }) => {
       )}
       {!anonymousUser && (
         <>
-          <p className="font-weight-bold">{intl.formatMessage(outlineMessages.welcomeTo)} {title}</p>
+          <p className="font-weight-bold">{intl.formatMessage(outlineMessages.welcomeToCourse, { title })}</p>
           {canEnroll && (
             <div className="d-flex">
               {enrollNowButton}
