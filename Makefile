@@ -46,6 +46,8 @@ pull_translations:
 	cp $(i18n)/robbo-overrides/en.json $(i18n)/messages/robbo-custom/en.json
 	cp $(i18n)/robbo-overrides/ru.json $(i18n)/messages/robbo-custom/ru.json
 
+	node scripts/robbo-normalize-translations.js
+
 	$(intl_imports) frontend-platform paragon frontend-component-header frontend-component-footer frontend-lib-special-exams frontend-app-learning robbo-custom
 
 

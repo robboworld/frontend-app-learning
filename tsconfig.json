@@ -8,6 +8,6 @@
         "@src/*": ["*"]
       }
     },
-    "include": ["*.js", ".eslintrc.js", "src/**/*", "plugins/**/*"],
+    "include": ["*.js", ".eslintrc.js", "scripts/**/*", "src/**/*", "plugins/**/*"],
     "exclude": ["dist", "node_modules"]
 }
