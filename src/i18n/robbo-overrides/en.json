@@ -49,5 +49,7 @@
   "robbo.verifiedTab.include.paidContent": "All course materials, including locked sections and assignments",
   "robbo.verifiedTab.include.certificate": "The course completion certificate at no extra cost",
   "robbo.verifiedTab.include.fullAccess": "Full access to the whole course",
-  "robbo.verifiedTab.alreadyVerifiedBody.v2": "All course materials are open to you."
+  "robbo.verifiedTab.alreadyVerifiedBody.v2": "All course materials are open to you.",
+  "robbo.logistration.signInSentence": "Sign in",
+  "robbo.outline.welcomeToCourse": "Welcome to {title}"
 }

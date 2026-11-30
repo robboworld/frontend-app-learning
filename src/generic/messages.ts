@@ -21,6 +21,11 @@ const messages = defineMessages({
     defaultMessage: 'Sign in',
     description: 'Text in a button, prompting the user to log in.',
   },
+  signInStartOfSentence: {
+    id: 'robbo.logistration.signInSentence',
+    defaultMessage: 'Sign in',
+    description: 'Text in a link, prompting the user to log in. Starts the sentence "learning.privateCourse.signInOrRegister"',
+  },
   pageNotFoundHeader: {
     id: 'learning.pageNotFound.header',
     defaultMessage: 'Page not found',

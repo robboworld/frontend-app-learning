@@ -196,10 +196,10 @@ const messages = defineMessages({
     id: 'learning.outline.welcomeMessageShowLessButton',
     defaultMessage: 'Show Less',
   },
-  welcomeTo: {
-    id: 'learning.outline.goalWelcome',
-    defaultMessage: 'Welcome to',
-    description: 'This precedes the title of the course',
+  welcomeToCourse: {
+    id: 'robbo.outline.welcomeToCourse',
+    defaultMessage: 'Welcome to {title}',
+    description: 'Greeting of a signed-in learner who is not enrolled in the course yet',
   },
   notStartedProctoringStatus: {
     id: 'learning.proctoringPanel.status.notStarted',
