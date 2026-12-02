@@ -556,6 +556,15 @@ $robbo-course-outline-brand-btn-hover: $robbo-brand-primary-darker;
   @include robbo-course-outline-btn-brand;
 }
 
+// Courseware: a link to deleted or moved material — message and «Открыть содержание курса» (Sequence.jsx).
+.robbo-sequence-missing {
+  max-width: 30em;
+
+  .robbo-sequence-missing__btn.btn-brand {
+    @include robbo-course-outline-btn-brand;
+  }
+}
+
 // Unit title — «Добавить в закладки» (StatefulButton `variant="link"`).
 .robbo-unit-bookmark-btn.btn.btn-link {
   color: $robbo-course-outline-brand-btn-bg;
@@ -740,6 +749,31 @@ $robbo-course-outline-brand-btn-hover: $robbo-brand-primary-darker;
       color: $robbo-brand-coal !important;
       background-color: #fff !important;
       border-color: #fff !important;
+    }
+
+    // Pressed and open («Смотрите этот курс как: Сотрудники» with its list shown): Paragon's light
+    // background under our white text made the button a blank white box — our green instead.
+    &:active,
+    &.active,
+    &[aria-expanded="true"] {
+      color: #fff !important;
+      background-color: $robbo-brand-primary !important;
+      border-color: $robbo-brand-primary !important;
+    }
+  }
+
+  // «Смотрите этот курс как» list: the chosen and pressed items in our green, not Paragon's navy.
+  .dropdown-menu .dropdown-item {
+    &:hover,
+    &:focus {
+      color: $robbo-brand-coal;
+      background-color: $robbo-ui-primary-light;
+    }
+
+    &.active,
+    &:active {
+      color: #fff;
+      background-color: $robbo-brand-primary-dark;
     }
   }
 }

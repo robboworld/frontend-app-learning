@@ -8,6 +8,8 @@ import {
 } from '@edx/frontend-platform/analytics';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { Button } from '@openedx/paragon';
 import SequenceExamWrapper from '@edx/frontend-lib-special-exams';
 
 import PageLoading from '@src/generic/PageLoading';
@@ -44,6 +46,7 @@ const Sequence = ({
   const section = useModel('sections', sequence ? sequence.sectionId : null);
   const unit = useModel('units', unitId);
   const sequenceStatus = useSelector(state => state.courseware.sequenceStatus);
+  const courseStatus = useSelector(state => state.courseware.courseStatus);
   const sequenceMightBeUnit = useSelector(state => state.courseware.sequenceMightBeUnit);
   const { enableNavigationSidebar: isEnabledOutlineSidebar } = useSelector(getCoursewareOutlineSidebarSettings);
   const handleNext = () => {
@@ -225,6 +228,20 @@ const Sequence = ({
         >
           {defaultContent}
         </SequenceExamWrapper>
+      </div>
+    );
+  }
+
+  // Robbo: the subsection is not in the course outline any more (a bookmark or an old link to deleted or moved
+  // material) — say so and lead to the outline instead of «There was an error loading this course».
+  // Only once the course outline is loaded (`useModel` returns `{}` for a model that is not in the store).
+  if (sequenceStatus === 'failed' && courseStatus === 'loaded' && !sequence.id) {
+    return (
+      <div className="robbo-sequence-missing text-center py-5 mx-auto">
+        <p>{intl.formatMessage(messages.robboSequenceMissing)}</p>
+        <Button as={Link} to={`/course/${courseId}/home`} variant="brand" className="robbo-sequence-missing__btn">
+          {intl.formatMessage(messages.robboSequenceMissingOutline)}
+        </Button>
       </div>
     );
   }

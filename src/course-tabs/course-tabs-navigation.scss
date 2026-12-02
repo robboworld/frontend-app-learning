@@ -81,3 +81,10 @@ $robbo-course-tabs-stacking-z: $zindex-fixed + 5;
     }
   }
 }
+
+// Staff bar above the tabs: its «Смотрите этот курс как» dropdown opens over the tab strip
+// (the strip's z-index above made the last list items unclickable on phones).
+[data-testid="instructor-toolbar"] {
+  position: relative;
+  z-index: $robbo-course-tabs-stacking-z + 1;
+}

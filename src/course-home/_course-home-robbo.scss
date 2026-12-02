@@ -64,6 +64,16 @@ $robbo-dates-today-green: #00af41;
     font-size: $robbo-course-home-body-fs;
   }
 
+  // Phones: with our 1rem table text the four-column «Обзор по оценкам» was 20 px wider than the card
+  // and cut «Взвешенная оценка» — tighter cell padding makes it fit.
+  @include media-breakpoint-down(xs) {
+    .pgn__data-table-container th,
+    .pgn__data-table-container td {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+  }
+
   a:not(.btn):not(.dropdown-item) {
     color: $robbo-course-home-link-color;
 

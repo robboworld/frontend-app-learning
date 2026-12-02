@@ -56,7 +56,8 @@ const CourseContent = ({
     sequence,
     section,
     course,
-  ].filter(element => element != null).map(element => element.title);
+  // Robbo: skip models that are not loaded (`{}` from useModel) — a deleted subsection gave «| | Курс | РОББО».
+  ].filter(element => element?.title).map(element => element.title);
 
   // Below the tabs, above the breadcrumbs alerts (appearing in the order listed here)
   const dispatch = useDispatch();
