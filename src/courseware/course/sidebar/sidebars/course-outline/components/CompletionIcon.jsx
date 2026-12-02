@@ -6,6 +6,10 @@ import {
 
 import { DashedCircleIcon } from '../icons';
 
+// Robbo: screen-reader labels next to this icon must say what the icon shows. The API marks an empty
+// subsection `complete`, while the icon draws it as not started — the label said «Завершено» there.
+export const isCompletionStatComplete = ({ completed = 0, total = 0 } = {}) => !!completed && completed === total;
+
 const CompletionIcon = ({ completionStat: { completed = 0, total = 0 } }) => {
   const percentage = total !== 0 ? Math.min((completed / total) * 100, 100) : 0;
   const remainder = 100 - percentage;

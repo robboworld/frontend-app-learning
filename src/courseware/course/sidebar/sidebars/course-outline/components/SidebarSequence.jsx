@@ -6,7 +6,7 @@ import { Collapsible } from '@openedx/paragon';
 
 import courseOutlineMessages from '@src/course-home/outline-tab/messages';
 import { useCourseOutlineSidebar } from '../hooks';
-import CompletionIcon from './CompletionIcon';
+import CompletionIcon, { isCompletionStatComplete } from './CompletionIcon';
 import SidebarUnit from './SidebarUnit';
 import { UNIT_ICON_TYPES } from './UnitIcon';
 
@@ -19,7 +19,6 @@ const SidebarSequence = ({
   const intl = useIntl();
   const {
     id,
-    complete,
     title,
     specialExamInfo,
     unitIds,
@@ -40,7 +39,7 @@ const SidebarSequence = ({
         <span className="align-middle text-dark-500">{title}</span>
         {specialExamInfo && <span className="align-middle small text-muted">{specialExamInfo}</span>}
         <span className="sr-only">
-          , {intl.formatMessage(complete
+          , {intl.formatMessage(isCompletionStatComplete(completionStat)
           ? courseOutlineMessages.completedAssignment
           : courseOutlineMessages.incompleteAssignment)}
         </span>

@@ -5,14 +5,13 @@ import { Button, Icon } from '@openedx/paragon';
 import { ChevronRight as ChevronRightIcon } from '@openedx/paragon/icons';
 
 import courseOutlineMessages from '@src/course-home/outline-tab/messages';
-import CompletionIcon from './CompletionIcon';
+import CompletionIcon, { isCompletionStatComplete } from './CompletionIcon';
 import { useCourseOutlineSidebar } from '../hooks';
 
 const SidebarSection = ({ section, handleSelectSection }) => {
   const intl = useIntl();
   const {
     id,
-    complete,
     title,
     sequenceIds,
     completionStat,
@@ -29,7 +28,7 @@ const SidebarSection = ({ section, handleSelectSection }) => {
       <div className="col-10 ml-3 p-0 flex-grow-1 text-dark-500 text-left text-break">
         {title}
         <span className="sr-only">
-          , {intl.formatMessage(complete
+          , {intl.formatMessage(isCompletionStatComplete(completionStat)
           ? courseOutlineMessages.completedSection
           : courseOutlineMessages.incompleteSection)}
         </span>
