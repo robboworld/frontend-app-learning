@@ -762,8 +762,12 @@ $robbo-course-outline-brand-btn-hover: $robbo-brand-primary-darker;
     }
   }
 
-  // «Смотрите этот курс как» list: the chosen and pressed items in our green, not Paragon's navy.
+  // «Смотрите этот курс как» list: every option in the regular weight of the toggle above it (choosing
+  // or hovering does not change it); the chosen and pressed items in the bright brand green (as the
+  // toggle), not Paragon's navy; hover in light green.
   .dropdown-menu .dropdown-item {
+    font-weight: 400;
+
     &:hover,
     &:focus {
       color: $robbo-brand-coal;
@@ -773,7 +777,7 @@ $robbo-course-outline-brand-btn-hover: $robbo-brand-primary-darker;
     &.active,
     &:active {
       color: #fff;
-      background-color: $robbo-brand-primary-dark;
+      background-color: $robbo-brand-primary;
     }
   }
 }

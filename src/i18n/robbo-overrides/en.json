@@ -53,5 +53,7 @@
   "robbo.logistration.signInSentence": "Sign in",
   "robbo.outline.welcomeToCourse": "Welcome to {title}",
   "robbo.sequence.missing": "This material has been deleted or moved.",
-  "robbo.sequence.missing.outline": "Open the course outline"
+  "robbo.sequence.missing.outline": "Open the course outline",
+  "robbo.masquerade.learner": "Learner",
+  "robbo.masquerade.specificLearner": "Specific Student..."
 }

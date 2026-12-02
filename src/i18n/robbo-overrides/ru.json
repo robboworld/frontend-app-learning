@@ -83,5 +83,7 @@
   "tours.outlineCheckpoint.body": "Ниже — список разделов курса. Откройте любой из них, чтобы начать.",
   "robbo.sequence.missing": "Этот материал удалён или перемещён.",
   "robbo.sequence.missing.outline": "Открыть содержание курса",
-  "learn.header.h2.placeholder": "Содержимое блока"
+  "learn.header.h2.placeholder": "Содержимое блока",
+  "robbo.masquerade.learner": "Учащийся",
+  "robbo.masquerade.specificLearner": "Конкретный учащийся…"
 }
