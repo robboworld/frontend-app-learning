@@ -106,6 +106,38 @@ describe('Masquerade Widget Dropdown', () => {
     });
   });
 
+  it('labels the LMS own options from the app catalog and keeps group names', async () => {
+    axiosMock.reset();
+    axiosMock.onGet(masqueradeUrl).reply(200, {
+      ...mockResponse,
+      available: [
+        { name: 'lms staff', role: 'staff' },
+        { name: 'lms learner', role: 'student' },
+        { name: 'lms specific', role: 'student', user_name: '' },
+        {
+          group_id: 1, name: 'Бесплатный курс', role: 'student', user_partition_id: 50,
+        },
+      ],
+    });
+    const { container } = render(<MasqueradeWidget {...mockData} />);
+    fireEvent.click(container.querySelector('.dropdown-toggle')!);
+    const dropdownMenu = container.querySelector('.dropdown-menu') as HTMLElement;
+    await within(dropdownMenu).findAllByRole('button');
+    expect(getAllByRole(dropdownMenu, 'button', { hidden: true }).map(button => button.textContent)).toEqual([
+      'Staff', 'Learner', 'Specific Student...', 'Бесплатный курс',
+    ]);
+  });
+
+  it('names the toggle «Learner» when viewing as a learner without a group', async () => {
+    axiosMock.reset();
+    axiosMock.onGet(masqueradeUrl).reply(200, {
+      ...mockResponse,
+      active: { ...mockResponse.active, role: 'student' },
+    });
+    const { container } = render(<MasqueradeWidget {...mockData} />);
+    await waitFor(() => expect(container.querySelector('.dropdown-toggle')).toHaveTextContent('Learner'));
+  });
+
   it('handles the clicks with toggle', async () => {
     const { container } = render(<MasqueradeWidget {...mockData} />);
     await waitFor(() => expect(axiosMock.history.get).toHaveLength(1));

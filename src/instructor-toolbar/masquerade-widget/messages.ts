@@ -26,6 +26,16 @@ const messages = defineMessages({
     defaultMessage: 'Staff',
     description: 'Button Staff',
   },
+  learner: {
+    id: 'robbo.masquerade.learner',
+    defaultMessage: 'Learner',
+    description: 'Masquerade option: view the course as a learner with no group',
+  },
+  specificLearner: {
+    id: 'robbo.masquerade.specificLearner',
+    defaultMessage: 'Specific Student...',
+    description: 'Masquerade option: view the course as a specific learner entered by username or email',
+  },
 });
 
 export default messages;

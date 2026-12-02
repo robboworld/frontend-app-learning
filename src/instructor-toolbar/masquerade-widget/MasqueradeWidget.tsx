@@ -86,6 +86,28 @@ export const MasqueradeWidget: React.FC<Props> = ({ courseId, onError }) => {
     }));
   }, []);
 
+  // LMS names its own options with untranslated English literals («Staff», «Learner»,
+  // «Specific Student...»), so label them from this app's catalog. Group options (enrollment
+  // tracks, cohorts) keep the LMS name: it is course data, already in the course language.
+  const getOptionName = (option: MasqueradeOption): string => {
+    if (typeof option.groupId === 'number') {
+      return option.name;
+    }
+    if (option.userName !== undefined) {
+      return intl.formatMessage(messages.specificLearner);
+    }
+    if (option.role === 'staff') {
+      return intl.formatMessage(messages.titleStaff);
+    }
+    if (option.role === 'student') {
+      return intl.formatMessage(messages.learner);
+    }
+    return option.name;
+  };
+  const activeName = active.groupName ?? active.userName ?? intl.formatMessage(
+    active.role === 'student' ? messages.learner : messages.titleStaff,
+  );
+
   const specificLearnerInputText = intl.formatMessage(messages.placeholder);
   return (
     <div className="flex-grow-1">
@@ -93,13 +115,13 @@ export const MasqueradeWidget: React.FC<Props> = ({ courseId, onError }) => {
         <span className="col-auto col-form-label pl-3"><FormattedMessage {...messages.titleViewAs} /></span>
         <Dropdown className="flex-shrink-1 mx-1">
           <Dropdown.Toggle id="masquerade-widget-toggle" variant="inverse-outline-primary">
-            {active.groupName ?? active.userName ?? intl.formatMessage(messages.titleStaff)}
+            {activeName}
           </Dropdown.Toggle>
           <Dropdown.Menu>
             {available.map(group => (
               <MasqueradeWidgetOption
                 groupId={group.groupId}
-                groupName={group.name}
+                groupName={getOptionName(group)}
                 key={group.name}
                 role={group.role}
                 selected={active}
