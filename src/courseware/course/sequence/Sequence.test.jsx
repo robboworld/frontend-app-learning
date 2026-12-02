@@ -159,6 +159,17 @@ describe('Sequence', () => {
     await screen.findByText('There was an error loading this course.');
   });
 
+  // Robbo: an old link to a subsection that is no longer in the loaded course outline.
+  it('says the material was deleted or moved when the subsection is not in the course', async () => {
+    const testStore = await initializeTestStore({ excludeFetchSequence: true }, false);
+    const deletedSequenceId = 'block-v1:edX+DemoX+Demo_Course+type@sequential+block@deleted';
+    testStore.dispatch(fetchSequenceFailure({ sequenceId: deletedSequenceId }));
+    render(<Sequence {...mockData} sequenceId={deletedSequenceId} />, { store: testStore, wrapWithRouter: true });
+
+    await screen.findByText('This material has been deleted or moved.');
+    expect(screen.getByRole('link', { name: 'Open the course outline' })).toBeInTheDocument();
+  });
+
   it('handles loading unit', async () => {
     render(<SidebarWrapper />, { wrapWithRouter: true });
     waitFor(() => {

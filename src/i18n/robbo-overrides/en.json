@@ -51,5 +51,7 @@
   "robbo.verifiedTab.include.fullAccess": "Full access to the whole course",
   "robbo.verifiedTab.alreadyVerifiedBody.v2": "All course materials are open to you.",
   "robbo.logistration.signInSentence": "Sign in",
-  "robbo.outline.welcomeToCourse": "Welcome to {title}"
+  "robbo.outline.welcomeToCourse": "Welcome to {title}",
+  "robbo.sequence.missing": "This material has been deleted or moved.",
+  "robbo.sequence.missing.outline": "Open the course outline"
 }

@@ -34,8 +34,10 @@ const SectionTitle: React.FC<Props> = ({ complete, hideFromTOC, title }) => {
           />
         )}
       </div>
-      <div className="col-7 ml-3 p-0 font-weight-bold text-dark-500">
-        <span className="align-middle col-6">{title}</span>
+      {/* Robbo: the title takes the rest of the row (was col-7 + a col-6 span: a third of the card on phones,
+          words broken mid-word and a col padding that indented the first line). */}
+      <div className="col ml-3 p-0 font-weight-bold text-dark-500 text-break">
+        <span className="align-middle">{title}</span>
         <span className="sr-only">
           , {intl.formatMessage(complete ? messages.completedSection : messages.incompleteSection)}
         </span>

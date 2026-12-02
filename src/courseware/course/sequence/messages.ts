@@ -11,6 +11,16 @@ const messages = defineMessages({
     defaultMessage: 'There was an error loading this course.',
     description: 'Message when a course fails to load',
   },
+  robboSequenceMissing: {
+    id: 'robbo.sequence.missing',
+    defaultMessage: 'This material has been deleted or moved.',
+    description: 'Robbo: shown instead of the load error when a link leads to a subsection that is no longer in the course',
+  },
+  robboSequenceMissingOutline: {
+    id: 'robbo.sequence.missing.outline',
+    defaultMessage: 'Open the course outline',
+    description: 'Robbo: button under robbo.sequence.missing that opens the course outline tab',
+  },
   loadingHonorCode: {
     id: 'learn.loading.honor.codk',
     defaultMessage: 'Loading honor code messaging...',

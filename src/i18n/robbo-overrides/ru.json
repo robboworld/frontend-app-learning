@@ -80,5 +80,8 @@
   "alert.enroll": "— и откроются все его материалы.",
   "robbo.outline.welcomeToCourse": "Добро пожаловать на курс «{title}»!",
   "tours.newUserModal.body": "Давайте проведём короткий тур, чтобы вы могли извлечь максимум пользы из курса.",
-  "tours.outlineCheckpoint.body": "Ниже — список разделов курса. Откройте любой из них, чтобы начать."
+  "tours.outlineCheckpoint.body": "Ниже — список разделов курса. Откройте любой из них, чтобы начать.",
+  "robbo.sequence.missing": "Этот материал удалён или перемещён.",
+  "robbo.sequence.missing.outline": "Открыть содержание курса",
+  "learn.header.h2.placeholder": "Содержимое блока"
 }
