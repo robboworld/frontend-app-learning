@@ -4,6 +4,7 @@ exports[`Data layer integration tests Test fetchDatesTab Should fetch, normalize
 {
   "courseHome": {
     "courseId": "course-v1:edX+DemoX+Demo_Course",
+    "courseNotFound": false,
     "courseStatus": "loaded",
     "proctoringPanelStatus": "loading",
     "showSearch": false,
@@ -14,6 +15,7 @@ exports[`Data layer integration tests Test fetchDatesTab Should fetch, normalize
   },
   "courseware": {
     "courseId": null,
+    "courseNotFound": false,
     "courseOutline": {},
     "courseOutlineShouldUpdate": false,
     "courseOutlineStatus": "loading",
@@ -396,6 +398,7 @@ exports[`Data layer integration tests Test fetchOutlineTab Should fetch, normali
 {
   "courseHome": {
     "courseId": "course-v1:edX+DemoX+Demo_Course",
+    "courseNotFound": false,
     "courseStatus": "loaded",
     "proctoringPanelStatus": "loading",
     "showSearch": false,
@@ -406,6 +409,7 @@ exports[`Data layer integration tests Test fetchOutlineTab Should fetch, normali
   },
   "courseware": {
     "courseId": null,
+    "courseNotFound": false,
     "courseOutline": {},
     "courseOutlineShouldUpdate": false,
     "courseOutlineStatus": "loading",
@@ -668,6 +672,7 @@ exports[`Data layer integration tests Test fetchProgressTab Should fetch, normal
 {
   "courseHome": {
     "courseId": "course-v1:edX+DemoX+Demo_Course",
+    "courseNotFound": false,
     "courseStatus": "loaded",
     "proctoringPanelStatus": "loading",
     "showSearch": false,
@@ -678,6 +683,7 @@ exports[`Data layer integration tests Test fetchProgressTab Should fetch, normal
   },
   "courseware": {
     "courseId": null,
+    "courseNotFound": false,
     "courseOutline": {},
     "courseOutlineShouldUpdate": false,
     "courseOutlineStatus": "loading",

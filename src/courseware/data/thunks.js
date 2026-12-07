@@ -1,5 +1,6 @@
 import { logError, logInfo } from '@edx/frontend-platform/logging';
 import { getCourseHomeCourseMetadata } from '../../course-home/data/api';
+import { isCourseNotFound, redirectGuestToLogin } from '../../shared/robbo-course-not-found';
 import {
   addModel, addModelsMap, updateModel, updateModels, updateModelsMap,
 } from '../../generic/model-store';
@@ -92,6 +93,20 @@ export function fetchCourse(courseId) {
           always_open_auxiliary_sidebar: alwaysOpenAuxiliarySidebar,
         } = coursewareOutlineSidebarTogglesResult.value;
         dispatch(setCoursewareOutlineSidebarToggles({ enableNavigationSidebar, alwaysOpenAuxiliarySidebar }));
+      }
+
+      // Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
+      // 404 for the course metadata: no such course, or it is hidden from this user
+      // (src/shared/robbo-course-not-found.js). A guest goes to sign in; others see «course not found».
+      const notFoundResult = [courseMetadataResult, courseHomeMetadataResult].find(
+        (result) => result.status === 'rejected' && isCourseNotFound(result.reason),
+      );
+      if (notFoundResult) {
+        logInfo(notFoundResult.reason);
+        if (!redirectGuestToLogin()) {
+          dispatch(fetchCourseFailure({ courseId, notFound: true }));
+        }
+        return;
       }
 
       // Log errors for each request if needed. Outline failures may occur

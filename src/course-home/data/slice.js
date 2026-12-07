@@ -13,6 +13,8 @@ const slice = createSlice({
   initialState: {
     courseStatus: 'loading',
     courseId: null,
+    // Robbo: the course APIs answered 404 (src/shared/robbo-course-not-found.js).
+    courseNotFound: false,
     proctoringPanelStatus: 'loading',
     toastBodyText: null,
     toastBodyLink: null,
@@ -30,10 +32,12 @@ const slice = createSlice({
     fetchTabFailure: (state, { payload }) => {
       state.courseId = payload.courseId;
       state.courseStatus = FAILED;
+      state.courseNotFound = !!payload.notFound;
     },
     fetchTabRequest: (state, { payload }) => {
       state.courseId = payload.courseId;
       state.courseStatus = LOADING;
+      state.courseNotFound = false;
     },
     fetchTabSuccess: (state, { payload }) => {
       state.courseId = payload.courseId;

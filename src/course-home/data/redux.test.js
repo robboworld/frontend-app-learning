@@ -8,10 +8,10 @@ import * as thunks from './thunks';
 
 import { appendBrowserTimezoneToUrl, executeThunk } from '../../utils';
 
-import { initializeMockApp } from '../../setupTest';
+import { authenticatedUser, initializeMockApp } from '../../setupTest';
 import initializeStore from '../../store';
 
-const { loggingService } = initializeMockApp();
+const { loggingService, authService } = initializeMockApp();
 
 const axiosMock = new MockAdapter(getAuthenticatedHttpClient());
 
@@ -125,6 +125,40 @@ describe('Data layer integration tests', () => {
 
       expect(loggingService.logError).toHaveBeenCalled();
       expect(store.getState().courseHome.courseStatus).toEqual('failed');
+    });
+
+    // Robbo: 404 for the course metadata — no such course, or a hidden one (src/shared/robbo-course-not-found.js).
+    describe('when the course metadata answers 404', () => {
+      beforeEach(() => {
+        axiosMock.onGet(courseMetadataUrl).reply(404, {});
+        axiosMock.onGet(outlineUrl).reply(404, {});
+        authService.redirectToLogin.mockClear();
+      });
+
+      afterEach(() => {
+        authService.setAuthenticatedUser(authenticatedUser);
+      });
+
+      it('sends a guest to sign in and back to the same page', async () => {
+        authService.setAuthenticatedUser(null);
+
+        await executeThunk(thunks.fetchOutlineTab(courseId), store.dispatch);
+
+        expect(authService.redirectToLogin).toHaveBeenCalledWith(global.location.href);
+        expect(store.getState().courseHome.courseStatus).toEqual('loading');
+        expect(loggingService.logError).not.toHaveBeenCalled();
+      });
+
+      it('marks the course as not found for a signed-in user', async () => {
+        await executeThunk(thunks.fetchOutlineTab(courseId), store.dispatch);
+
+        expect(authService.redirectToLogin).not.toHaveBeenCalled();
+        expect(store.getState().courseHome).toEqual(expect.objectContaining({
+          courseStatus: 'failed',
+          courseNotFound: true,
+        }));
+        expect(loggingService.logError).not.toHaveBeenCalled();
+      });
     });
 
     it('Should fetch, normalize, and save metadata', async () => {

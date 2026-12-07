@@ -1,10 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
 
-import { Toast } from '@openedx/paragon';
+import { Button, Toast } from '@openedx/paragon';
 import HeaderSlot from '../plugin-slots/HeaderSlot';
 import { RobboFooter } from '../robbo-layout';
 import PageLoading from '../generic/PageLoading';
@@ -38,6 +39,11 @@ const TabPage = (props) => {
     start,
     title,
   } = useModel('courseHomeMeta', courseId);
+  // Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
+  // The course APIs answered 404 (src/shared/robbo-course-not-found.js); the flag lives in the slice that
+  // loaded the page: `courseHome` for courseHomeMeta, `courseware` for coursewareMeta.
+  const courseNotFound = useSelector(state => !!state[metadataModel?.replace(/Meta$/, '')]?.courseNotFound);
+  const showCourseNotFound = courseStatus === 'failed' && courseNotFound;
 
   if (courseStatus === 'denied') {
     const redirectUrl = getAccessDeniedRedirectUrl(courseId, activeTabSlug, courseAccess, start);
@@ -75,8 +81,24 @@ const TabPage = (props) => {
         <LoadedTabPage {...props} />
       )}
 
+      {/* Robbo: no such course, or a hidden course the signed-in user is not enrolled in. */}
+      {showCourseNotFound && (
+        <div className="robbo-course-not-found text-center py-5 px-3 mx-auto">
+          <p>{intl.formatMessage(messages.robboCourseNotFound)}</p>
+          <p>{intl.formatMessage(messages.robboCourseNotFoundInvite)}</p>
+          <Button
+            as="a"
+            href={`${getConfig().LMS_BASE_URL}/dashboard`}
+            variant="brand"
+            className="robbo-course-not-found__btn"
+          >
+            {intl.formatMessage(messages.robboCourseNotFoundMyCourses)}
+          </Button>
+        </div>
+      )}
+
       {/* courseStatus 'failed' and any other unexpected course status. */}
-      {(!['loading', 'loaded', 'denied'].includes(courseStatus)) && (
+      {(!['loading', 'loaded', 'denied'].includes(courseStatus)) && !showCourseNotFound && (
         <p className="text-center py-5 mx-auto" style={{ maxWidth: '30em' }}>
           {intl.formatMessage(messages.failure)}
         </p>

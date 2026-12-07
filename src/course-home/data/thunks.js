@@ -1,5 +1,6 @@
-import { logError } from '@edx/frontend-platform/logging';
+import { logError, logInfo } from '@edx/frontend-platform/logging';
 import { camelCaseObject } from '@edx/frontend-platform';
+import { isCourseNotFound, redirectGuestToLogin } from '../../shared/robbo-course-not-found';
 import {
   executePostFromPostEvent,
   getCourseHomeCourseMetadata,
@@ -67,6 +68,15 @@ export function fetchTab(courseId, tab, getTabData, targetUserId) {
         }));
       }
       if (courseHomeCourseMetadataResult.status === 'rejected') {
+        // Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
+        // 404: no such course, or it is hidden from this user (src/shared/robbo-course-not-found.js).
+        if (isCourseNotFound(courseHomeCourseMetadataResult.reason)) {
+          logInfo(courseHomeCourseMetadataResult.reason);
+          if (!redirectGuestToLogin()) {
+            dispatch(fetchTabFailure({ courseId, notFound: true }));
+          }
+          return;
+        }
         throw courseHomeCourseMetadataResult.reason;
       } else if (!courseHomeCourseMetadataResult.value.courseAccess.hasAccess) {
         // If the learner does not have access to the course, short cut to dispatch to a denied response regardless of

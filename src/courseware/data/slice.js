@@ -12,6 +12,8 @@ const slice = createSlice({
   name: 'courseware',
   initialState: {
     courseId: null,
+    // Robbo: the course APIs answered 404 (src/shared/robbo-course-not-found.js).
+    courseNotFound: false,
     courseStatus: LOADING,
     sequenceId: null,
     sequenceMightBeUnit: false,
@@ -25,6 +27,7 @@ const slice = createSlice({
     fetchCourseRequest: (state, { payload }) => {
       state.courseId = payload.courseId;
       state.courseStatus = LOADING;
+      state.courseNotFound = false;
     },
     fetchCourseSuccess: (state, { payload }) => {
       state.courseId = payload.courseId;
@@ -33,6 +36,7 @@ const slice = createSlice({
     fetchCourseFailure: (state, { payload }) => {
       state.courseId = payload.courseId;
       state.courseStatus = FAILED;
+      state.courseNotFound = !!payload.notFound;
     },
     fetchCourseDenied: (state, { payload }) => {
       state.courseId = payload.courseId;

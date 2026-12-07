@@ -8,6 +8,7 @@ import {
 import { TabPage } from './index';
 import { executeThunk } from '../utils';
 import * as thunks from '../course-home/data/thunks';
+import { fetchTabFailure } from '../course-home/data/slice';
 
 // We should not test `LoadedTabPage` page here, as `TabPage` is used only for passing `passthroughProps`.
 jest.mock('./LoadedTabPage', () => function () {
@@ -31,6 +32,20 @@ describe('Tab Page', () => {
   it('displays loading failure message', () => {
     render(<TabPage {...mockData} courseStatus="other" />);
     expect(screen.getByText('There was an error loading this course.')).toBeInTheDocument();
+  });
+
+  // Robbo: the course APIs answered 404 for a signed-in user (src/shared/robbo-course-not-found.js).
+  it('says the course was not found and links to the learner dashboard', async () => {
+    const testStore = await initializeTestStore({ excludeFetchCourse: true, excludeFetchSequence: true }, false);
+    testStore.dispatch(fetchTabFailure({ courseId: 'courseId', notFound: true }));
+    render(<TabPage {...mockData} courseStatus="failed" metadataModel="courseHomeMeta" />, { store: testStore });
+
+    expect(screen.getByText('This course was not found or is open only to learners enrolled in it.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'My courses' })).toHaveAttribute(
+      'href',
+      `${getConfig().LMS_BASE_URL}/dashboard`,
+    );
+    expect(screen.queryByText('There was an error loading this course.')).not.toBeInTheDocument();
   });
 
   it('displays Learning Toast', async () => {
