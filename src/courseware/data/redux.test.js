@@ -11,10 +11,10 @@ import { appendBrowserTimezoneToUrl, executeThunk } from '../../utils';
 
 import { buildSimpleCourseBlocks } from '../../shared/data/__factories__/courseBlocks.factory';
 import { buildOutlineFromBlocks } from './__factories__/learningSequencesOutline.factory';
-import { initializeMockApp } from '../../setupTest';
+import { authenticatedUser, initializeMockApp } from '../../setupTest';
 import initializeStore from '../../store';
 
-const { loggingService } = initializeMockApp();
+const { loggingService, authService } = initializeMockApp();
 
 const axiosMock = new MockAdapter(getAuthenticatedHttpClient());
 
@@ -58,6 +58,8 @@ describe('Data layer integration tests', () => {
   describe('Test fetchCourse', () => {
     it('Should fail to fetch course and blocks if request error happens', async () => {
       axiosMock.onGet(courseUrl).networkError();
+      // Robbo: an unmocked request answers 404, which now means «course not found» (robbo-course-not-found.js).
+      axiosMock.onGet(courseHomeMetadataUrl).networkError();
       axiosMock.onGet(learningSequencesUrlRegExp).networkError();
       axiosMock.onGet(coursewareSidebarSettingsUrl).networkError();
 
@@ -74,6 +76,43 @@ describe('Data layer integration tests', () => {
         sequenceMightBeUnit: false,
         sequenceStatus: LOADING,
       }));
+    });
+
+    // Robbo: 404 for the course metadata — no such course, or a hidden one (src/shared/robbo-course-not-found.js).
+    describe('when the course metadata answers 404', () => {
+      beforeEach(() => {
+        axiosMock.onGet(courseHomeMetadataUrl).reply(404, {});
+        axiosMock.onGet(courseUrl).reply(404, {});
+        axiosMock.onGet(learningSequencesUrlRegExp).reply(403, {});
+        axiosMock.onGet(coursewareSidebarSettingsUrl).reply(200, {});
+        authService.redirectToLogin.mockClear();
+      });
+
+      afterEach(() => {
+        authService.setAuthenticatedUser(authenticatedUser);
+      });
+
+      it('sends a guest to sign in and back to the same page', async () => {
+        authService.setAuthenticatedUser(null);
+
+        await executeThunk(thunks.fetchCourse(courseId), store.dispatch);
+
+        expect(authService.redirectToLogin).toHaveBeenCalledWith(global.location.href);
+        expect(store.getState().courseware.courseStatus).toEqual(LOADING);
+        expect(loggingService.logError).not.toHaveBeenCalled();
+      });
+
+      it('marks the course as not found for a signed-in user', async () => {
+        await executeThunk(thunks.fetchCourse(courseId), store.dispatch);
+
+        expect(authService.redirectToLogin).not.toHaveBeenCalled();
+        expect(store.getState().courseware).toEqual(expect.objectContaining({
+          courseId,
+          courseStatus: FAILED,
+          courseNotFound: true,
+        }));
+        expect(loggingService.logError).not.toHaveBeenCalled();
+      });
     });
 
     it('Should fetch, normalize, and save metadata, but with denied status', async () => {

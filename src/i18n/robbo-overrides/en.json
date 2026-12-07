@@ -55,5 +55,8 @@
   "robbo.sequence.missing": "This material has been deleted or moved.",
   "robbo.sequence.missing.outline": "Open the course outline",
   "robbo.masquerade.learner": "Learner",
-  "robbo.masquerade.specificLearner": "Specific Student..."
+  "robbo.masquerade.specificLearner": "Specific Student...",
+  "robbo.course.notFound": "This course was not found or is open only to learners enrolled in it.",
+  "robbo.course.notFound.invite": "If your teacher sent you an invitation link, open it.",
+  "robbo.course.notFound.myCourses": "My courses"
 }

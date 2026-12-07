@@ -85,5 +85,8 @@
   "robbo.sequence.missing.outline": "Открыть содержание курса",
   "learn.header.h2.placeholder": "Содержимое блока",
   "robbo.masquerade.learner": "Учащийся",
-  "robbo.masquerade.specificLearner": "Конкретный учащийся…"
+  "robbo.masquerade.specificLearner": "Конкретный учащийся…",
+  "robbo.course.notFound": "Этот курс не найден или открыт только для тех, кто на него записан.",
+  "robbo.course.notFound.invite": "Если преподаватель прислал вам ссылку-приглашение, откройте её.",
+  "robbo.course.notFound.myCourses": "Мои курсы"
 }

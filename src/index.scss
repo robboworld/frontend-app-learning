@@ -557,10 +557,13 @@ $robbo-course-outline-brand-btn-hover: $robbo-brand-primary-darker;
 }
 
 // Courseware: a link to deleted or moved material — message and «Открыть содержание курса» (Sequence.jsx).
-.robbo-sequence-missing {
+// Course page: no such course or a hidden one — message and «Мои курсы» (TabPage.jsx).
+.robbo-sequence-missing,
+.robbo-course-not-found {
   max-width: 30em;
 
-  .robbo-sequence-missing__btn.btn-brand {
+  .robbo-sequence-missing__btn.btn-brand,
+  .robbo-course-not-found__btn.btn-brand {
     @include robbo-course-outline-btn-brand;
   }
 }
