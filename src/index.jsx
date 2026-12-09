@@ -4,6 +4,7 @@ import {
   getConfig,
 } from '@edx/frontend-platform';
 import { AppProvider, PageWrap } from '@edx/frontend-platform/react';
+import { getLocale } from '@edx/frontend-platform/i18n';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Routes, Route } from 'react-router-dom';
@@ -87,6 +88,8 @@ const initYandexMetrika = () => {
 initRobboErrors({ app: 'learning' });
 
 subscribe(APP_READY, () => {
+  // index.html ships lang="en-us"; screen readers and browser translation need the real UI language.
+  document.documentElement.lang = getLocale();
   initYandexMetrika();
   const root = createRoot(document.getElementById('root'));
 
