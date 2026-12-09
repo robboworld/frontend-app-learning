@@ -1,3 +1,4 @@
+// Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { Dropdown } from '@openedx/paragon';
@@ -24,8 +25,15 @@ const Tabs = ({ children, className, ...attrs }) => {
     }));
 
     // Build the list of items to put in the overflow menu
+    const isActiveTab = (child) => /(^|\s)active(\s|$)/.test(child.props.className || '');
     const overflowChildren = childrenArray.slice(indexOfOverflowStart)
-      .map(overflowChild => React.cloneElement(overflowChild, { className: 'dropdown-item' }));
+      .map(overflowChild => React.cloneElement(overflowChild, {
+        className: 'dropdown-item',
+        'aria-current': isActiveTab(overflowChild) ? 'page' : undefined,
+      }));
+    // On narrow screens the current tab can land in the menu: mark the menu toggle as the
+    // active tab, otherwise the bar shows no current page at all.
+    const isActiveInOverflow = childrenArray.slice(indexOfOverflowStart).some(isActiveTab);
 
     // Insert the overflow menu at the cut off index (even if it will be hidden
     // it so it can be part of measurements)
@@ -39,7 +47,11 @@ const Tabs = ({ children, className, ...attrs }) => {
           key="overflow"
         >
           <Dropdown className="h-100">
-            <Dropdown.Toggle variant="link" className="nav-link h-100" id="learn.course.tabs.navigation.overflow.menu">
+            <Dropdown.Toggle
+              variant="link"
+              className={classNames('nav-link h-100', { active: isActiveInOverflow })}
+              id="learn.course.tabs.navigation.overflow.menu"
+            >
               <FormattedMessage
                 id="learn.course.tabs.navigation.overflow.menu"
                 description="The title of the overflow menu for course tabs"
