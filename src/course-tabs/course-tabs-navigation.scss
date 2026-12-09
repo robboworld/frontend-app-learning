@@ -4,11 +4,23 @@
 
 // Below `robbo-layout-header` ($robbo-mfe-header-stacking-z), above fullscreen outline tray (`$zindex-fixed`).
 $robbo-course-tabs-stacking-z: $zindex-fixed + 5;
+// Phones: three Russian tab titles («Содержание», «Прогресс», «Обсуждение») fit in 360px.
+$robbo-course-tab-padding-x-narrow: 0.5rem;
+$robbo-course-tab-font-size-narrow: 1rem;
 
 .course-tabs-navigation {
   position: relative;
   z-index: $robbo-course-tabs-stacking-z;
   border-bottom: solid 1px #eaeaea;
+  font-family: $robbo-font-stack;
+
+  @include media-breakpoint-down(xs) {
+    .nav-underline-tabs .nav-link {
+      padding-right: $robbo-course-tab-padding-x-narrow;
+      padding-left: $robbo-course-tab-padding-x-narrow;
+      font-size: $robbo-course-tab-font-size-narrow;
+    }
+  }
 
   .nav a,
   .nav button {
