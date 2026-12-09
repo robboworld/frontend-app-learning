@@ -1,3 +1,4 @@
+// Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
@@ -10,12 +11,19 @@ const LmsHtmlFragment = ({
   ...rest
 }) => {
   const direction = document.documentElement?.getAttribute('dir') || 'ltr';
+  const config = getConfig();
+  // The stylesheet is served next to this MFE's own bundle (origin + PUBLIC_PATH). The runtime
+  // BASE_URL from MFE_CONFIG is the bare MFE host without "/learning", so it pointed at a 404.
+  const learningStaticBase = (() => {
+    const publicPath = (config.PUBLIC_PATH || '/learning').replace(/\/$/, '');
+    return `${window.location.origin}${publicPath.startsWith('/') ? publicPath : `/${publicPath}`}`;
+  })();
   const wholePage = `
     <html dir="${direction}">
       <head>
-        <base href="${getConfig().LMS_BASE_URL}" target="_parent">
-        <link rel="stylesheet" href="/static/${getConfig().LEGACY_THEME_NAME ? `${getConfig().LEGACY_THEME_NAME}/` : ''}css/bootstrap/lms-main.css">
-        <link rel="stylesheet" type="text/css" href="${getConfig().BASE_URL}/static/LmsHtmlFragment.css">
+        <base href="${config.LMS_BASE_URL}" target="_parent">
+        <link rel="stylesheet" href="/static/${config.LEGACY_THEME_NAME ? `${config.LEGACY_THEME_NAME}/` : ''}css/bootstrap/lms-main.css">
+        <link rel="stylesheet" type="text/css" href="${learningStaticBase}/static/LmsHtmlFragment.css">
       </head>
       <body class="${className}">${html}</body>
       <script>
@@ -29,8 +37,13 @@ const LmsHtmlFragment = ({
 
   const iframe = useRef(null);
   function resetIframeHeight() {
-    if (iframe?.current?.contentWindow?.document?.body) {
-      iframe.current.height = iframe.current.contentWindow.document.body.parentNode.scrollHeight;
+    const frame = iframe?.current;
+    const doc = frame?.contentWindow?.document;
+    if (doc?.body) {
+      // The document is never shorter than the frame (150px by default), so a short message left
+      // an empty band. Collapse the frame first and measure the content itself (same task, no paint).
+      frame.height = 0;
+      frame.height = doc.documentElement.scrollHeight;
     }
   }
 
