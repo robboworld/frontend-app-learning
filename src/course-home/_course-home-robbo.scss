@@ -15,6 +15,22 @@ $robbo-course-home-link-color: $robbo-course-outline-brand-btn-bg;
 $robbo-course-home-link-hover: $robbo-course-outline-brand-btn-hover;
 $robbo-dates-today-green: #00af41;
 
+// Outline tab («Содержание»): the course title and outline use the same brand font and link colour
+// as Progress / Dates (they fell back to the system font and Paragon blue links).
+.robbo-outline-title,
+.course-outline-tab {
+  font-family: $robbo-course-home-font-family;
+}
+
+.course-outline-tab a:not(.btn):not(.dropdown-item) {
+  color: $robbo-course-home-link-color;
+
+  &:hover,
+  &:focus {
+    color: $robbo-course-home-link-hover;
+  }
+}
+
 .course-progress-tab,
 .course-dates-tab,
 .course-verified-tab {
