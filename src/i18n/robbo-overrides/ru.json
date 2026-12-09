@@ -18,7 +18,7 @@
   "robbo.header.user.menuDropdownAria": "Дополнительные параметры",
   "robbo.header.user.dashboard": "Панель управления",
   "robbo.header.user.profile": "Профиль",
-  "robbo.header.user.account": "Учетная запись",
+  "robbo.header.user.account": "Учётная запись",
   "robbo.header.user.whatsNew": "Что нового",
   "robbo.header.user.signOut": "Выйти",
   "robbo.progress.weightedGradeSummary": "Ваш суммарный взвешенный балл",
@@ -89,5 +89,11 @@
   "robbo.masquerade.specificLearner": "Конкретный учащийся…",
   "robbo.course.notFound": "Этот курс не найден или открыт только для тех, кто на него записан.",
   "robbo.course.notFound.invite": "Если преподаватель прислал вам ссылку-приглашение, откройте её.",
-  "robbo.course.notFound.myCourses": "Мои курсы"
+  "robbo.course.notFound.myCourses": "Мои курсы",
+  "progress.completion.body": "Этот показатель отражает, насколько полно вы изучили содержание курса. Обратите внимание, что некоторые материалы могут быть ещё не опубликованы.",
+  "progress.courseGrade.body": "Здесь видно вашу текущую оценку за курс и сколько нужно набрать, чтобы его пройти.",
+  "progress.courseGrade.footer.nonPassing": "Чтобы пройти курс, нужна оценка не ниже {passingGrade}%",
+  "progress.courseGrade.gradeBar.altText": "Ваша текущая оценка — {currentGrade}%. Чтобы пройти курс, нужна оценка не ниже {passingGrade}%.",
+  "progress.detailedGrades.practice-label.info.text": "Задания без оценки, для практики и самопроверки.",
+  "progress.detailedGrades.problem-label.info.text": "Задания, которые идут в итоговую оценку."
 }
