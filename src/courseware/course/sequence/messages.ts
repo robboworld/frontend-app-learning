@@ -21,6 +21,16 @@ const messages = defineMessages({
     defaultMessage: 'Open the course outline',
     description: 'Robbo: button under robbo.sequence.missing that opens the course outline tab',
   },
+  robboAskCurator: {
+    id: 'robbo.sequence.askCurator',
+    defaultMessage: 'Ask the curator',
+    description: 'Robbo: button under a unit that opens the conversation with the curators of the course',
+  },
+  robboAskCuratorHint: {
+    id: 'robbo.sequence.askCurator.hint',
+    defaultMessage: 'Something is unclear in this assignment?',
+    description: 'Robbo: text before the «Ask the curator» button under a unit',
+  },
   loadingHonorCode: {
     id: 'learn.loading.honor.codk',
     defaultMessage: 'Loading honor code messaging...',

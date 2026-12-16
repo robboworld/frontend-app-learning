@@ -627,6 +627,16 @@ $robbo-course-outline-brand-btn-hover: $robbo-brand-primary-darker;
   @include robbo-btn-outline-primary-brand;
 }
 
+// «Спросить куратора» под блоком (Unit/RobboAskCurator.jsx): тот же зелёный, отступ от навигации по блокам.
+.robbo-ask-curator {
+  gap: map-get($spacers, 2) map-get($spacers, 3);
+  margin: map-get($spacers, 3) 0 map-get($spacers, 4);
+
+  a.btn-outline-primary {
+    @include robbo-btn-outline-primary-brand;
+  }
+}
+
 .course-outline-tab #courseHome-outline .btn-icon-primary {
   color: $robbo-course-outline-brand-btn-bg;
 
