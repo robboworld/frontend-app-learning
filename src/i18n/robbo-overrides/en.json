@@ -61,6 +61,8 @@
   "robbo.outline.welcomeToCourse": "Welcome to {title}",
   "robbo.sequence.missing": "This material has been deleted or moved.",
   "robbo.sequence.missing.outline": "Open the course outline",
+  "robbo.sequence.askCurator": "Ask the curator",
+  "robbo.sequence.askCurator.hint": "Something is unclear in this assignment?",
   "robbo.masquerade.learner": "Learner",
   "robbo.masquerade.specificLearner": "Specific Student...",
   "robbo.course.notFound": "This course was not found or is open only to learners enrolled in it.",

@@ -11,6 +11,7 @@ import { usePluginsCallback } from '@src/generic/plugin-store';
 import messages from '../messages';
 import ContentIFrame from './ContentIFrame';
 import UnitSuspense from './UnitSuspense';
+import RobboAskCurator from './RobboAskCurator';
 import { modelKeys, views } from './constants';
 import { useExamAccess, useShouldDisplayHonorCode } from './hooks';
 import { getIFrameUrl } from './urls';
@@ -60,6 +61,8 @@ const Unit = ({
         title={unit.title}
         courseId={courseId}
       />
+      {/* Robbo: a question about this unit to the curators of the course (robbo_curator_chat in the LMS) */}
+      <RobboAskCurator courseId={courseId} unitId={id} />
     </div>
   );
 };
