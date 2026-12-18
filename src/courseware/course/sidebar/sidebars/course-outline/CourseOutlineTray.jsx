@@ -99,10 +99,11 @@ const CourseOutlineTray = () => {
 
   if (courseOutlineStatus === LOADING) {
     return (
-      <div className={classNames('outline-sidebar-wrapper', {
-        'flex-shrink-0 mr-4 h-auto': !shouldDisplayFullScreen,
-        'bg-white m-0 fixed-top w-100': shouldDisplayFullScreen,
-      })}
+      <div
+        className={classNames('outline-sidebar-wrapper', {
+          'flex-shrink-0 mr-4 h-auto': !shouldDisplayFullScreen,
+          'bg-white m-0 fixed-top w-100': shouldDisplayFullScreen,
+        })}
         style={fullScreenTrayStyle}
       >
         <section className="outline-sidebar w-100">
@@ -116,10 +117,11 @@ const CourseOutlineTray = () => {
   }
 
   return (
-    <div className={classNames('outline-sidebar-wrapper', {
-      'flex-shrink-0 mr-4 h-auto': !shouldDisplayFullScreen,
-      'bg-white m-0 fixed-top w-100': shouldDisplayFullScreen,
-    })}
+    <div
+      className={classNames('outline-sidebar-wrapper', {
+        'flex-shrink-0 mr-4 h-auto': !shouldDisplayFullScreen,
+        'bg-white m-0 fixed-top w-100': shouldDisplayFullScreen,
+      })}
       style={fullScreenTrayStyle}
     >
       <section className="outline-sidebar w-100">

@@ -471,17 +471,15 @@ export async function pollUntilCertDownloadable(courseId, {
   intervalMs = 1000,
   maxAttempts = 30,
 } = {}) {
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const certData = await fetchOutlineCertData(courseId);
-    if (certData?.certStatus === 'downloadable') {
-      return certData;
-    }
-    if (certData?.certStatus !== 'generating' && certData?.certStatus !== 'requesting') {
-      break;
-    }
-    await sleep(intervalMs);
+  const certData = await fetchOutlineCertData(courseId);
+  if (!(maxAttempts > 0) || certData?.certStatus === 'downloadable') {
+    return certData;
   }
-  return fetchOutlineCertData(courseId);
+  if (certData?.certStatus !== 'generating' && certData?.certStatus !== 'requesting') {
+    return fetchOutlineCertData(courseId);
+  }
+  await sleep(intervalMs);
+  return pollUntilCertDownloadable(courseId, { intervalMs, maxAttempts: maxAttempts - 1 });
 }
 
 export async function executePostFromPostEvent(postData, researchEventData) {

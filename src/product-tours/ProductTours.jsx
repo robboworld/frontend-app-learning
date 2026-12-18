@@ -6,6 +6,7 @@ import { sendTrackEvent } from '@edx/frontend-platform/analytics';
 import { getAuthenticatedUser } from '@edx/frontend-platform/auth';
 import { ProductTour } from '@openedx/paragon';
 
+import { LOADED } from '@src/constants';
 import abandonTour from './AbandonTour';
 import coursewareTour from './CoursewareTour';
 import existingUserCourseHomeTour from './ExistingUserCourseHomeTour';
@@ -17,7 +18,6 @@ import {
   endCoursewareTour,
   fetchTourData,
 } from './data';
-import { LOADED } from '@src/constants';
 
 const ProductTours = ({
   activeTab,
