@@ -15,6 +15,14 @@ import DiscussionsSidebar from './DiscussionsSidebar';
 initializeMockApp();
 
 describe('Discussions Trigger', () => {
+  const originalObserver = window.ResizeObserver;
+  beforeAll(() => {
+    window.ResizeObserver = jest.fn(() => ({ observe: jest.fn(), disconnect: jest.fn() }));
+  });
+  afterAll(() => {
+    window.ResizeObserver = originalObserver;
+  });
+
   let axiosMock;
   let mockData;
   let courseId;
@@ -61,6 +69,14 @@ describe('Discussions Trigger', () => {
     expect(screen.queryByTitle('Discussions')).toBeInTheDocument();
     expect(screen.queryByTitle('Discussions'))
       .toHaveAttribute('src', `http://localhost:2002/${courseId}/category/${unitId}?inContextSidebar`);
+  });
+
+  it('fits the iframe below the lesson controls on resize', () => {
+    renderWithProvider();
+    const frame = screen.getByTitle('Discussions');
+    jest.spyOn(frame, 'getBoundingClientRect').mockReturnValue({ top: 150 });
+    window.dispatchEvent(new Event('resize'));
+    expect(frame.style.height).toBe(`${window.innerHeight - 151}px`);
   });
 
   it('should show nothing if unit has no discussions associated with it', async () => {

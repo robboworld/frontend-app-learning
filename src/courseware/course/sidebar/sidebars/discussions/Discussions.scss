@@ -1,5 +1,17 @@
-.discussions-sidebar-frame {
-    @media (max-width: -1 + map-get($grid-breakpoints, "xl")) {
-        max-height: calc(100vh - 65px);
+.discussion-tray {
+    &:not(.fixed-top) {
+        position: sticky;
+        top: 0;
+    }
+
+    &.fixed-top:not(.d-none) {
+        display: flex;
+        flex-direction: column;
+        bottom: 0;
+
+        .discussions-sidebar-frame {
+            flex: 1 1 0;
+            min-height: 0;
+        }
     }
 }
