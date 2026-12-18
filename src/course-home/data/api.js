@@ -106,6 +106,7 @@ function normalizeCourseHomeCourseMetadata(metadata, rootSlug) {
       // use within the MFE to differentiate between course home and courseware.
       slug: tab.tabId === 'courseware' ? rootSlug : tab.tabId,
       title: tab.title,
+      ...(tab.pendingReports !== undefined && { pendingReports: tab.pendingReports }),
       url: tab.url,
     })),
     isMasquerading: data.originalUserIsStaff && !data.isStaff,
