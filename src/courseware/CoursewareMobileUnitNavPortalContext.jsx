@@ -6,6 +6,8 @@ import React, {
   createContext, useContext, useMemo, useState,
 } from 'react';
 
+import PropTypes from 'prop-types';
+
 const CoursewareMobileUnitNavPortalContext = createContext({
   portalTarget: null,
   setPortalTarget: () => {},
@@ -19,6 +21,10 @@ export const CoursewareMobileUnitNavPortalProvider = ({ children }) => {
       {children}
     </CoursewareMobileUnitNavPortalContext.Provider>
   );
+};
+
+CoursewareMobileUnitNavPortalProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };
 
 export const useCoursewareMobileUnitNavPortal = () => useContext(CoursewareMobileUnitNavPortalContext);

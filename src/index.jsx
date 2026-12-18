@@ -31,7 +31,9 @@ import ProgressTab from './course-home/progress-tab/ProgressTab';
 import VerifiedTab from './course-home/verified-tab';
 import { TabContainer } from './tab-page';
 
-import { fetchDatesTab, fetchOutlineTab, fetchProgressTab, fetchVerifiedTab } from './course-home/data';
+import {
+  fetchDatesTab, fetchOutlineTab, fetchProgressTab, fetchVerifiedTab,
+} from './course-home/data';
 import { fetchCourse } from './courseware/data';
 import { store } from './store';
 import NoticesProvider from './generic/notices';
@@ -70,7 +72,7 @@ const initYandexMetrika = () => {
       document.head.appendChild(scriptEl);
     }
   }
-  window.ym = window.ym || function ymShim() { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym = window.ym || function ymShim(...args) { (window.ym.a = window.ym.a || []).push(args); };
   window.ym.l = 1 * new Date();
   window.ym(counterId, 'init', {
     ssr: true,

@@ -39,6 +39,11 @@ jest.mock('@edx/frontend-platform', () => ({
   ensureConfig: jest.fn(),
 }));
 
+jest.mock('@edx/frontend-platform/i18n', () => ({
+  ...jest.requireActual('@edx/frontend-platform/i18n'),
+  getLocale: () => 'ru',
+}));
+
 jest.mock('./generic/PageNotFound', () => 'Page Not Found');
 jest.mock('./course-home/goal-unsubscribe', () => 'Goal Unsubscribe');
 jest.mock('./courseware/CoursewareRedirectLandingPage', () => 'Courseware Redirect Landing Page');
@@ -63,6 +68,7 @@ jest.mock('./robbo-errors', () => ({
 
 describe('app registry', () => {
   let getElement;
+  const originalLang = document.documentElement.lang;
 
   beforeEach(() => {
     mockCreateRoot.mockClear();
@@ -71,7 +77,8 @@ describe('app registry', () => {
     getElement = window.document.getElementById;
     window.document.getElementById = jest.fn(id => ({ id }));
   });
-  afterAll(() => {
+  afterEach(() => {
+    document.documentElement.lang = originalLang;
     window.document.getElementById = getElement;
   });
 
@@ -79,6 +86,7 @@ describe('app registry', () => {
     const callArgs = subscribe.mock.calls[0];
     expect(callArgs[0]).toEqual(APP_READY);
     callArgs[1]();
+    expect(document.documentElement.lang).toBe('ru');
     const [rendered] = mockRender.mock.calls[0];
     expect(rendered).toMatchSnapshot();
   });
