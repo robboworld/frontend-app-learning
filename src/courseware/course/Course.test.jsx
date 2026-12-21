@@ -43,7 +43,14 @@ describe('Course', () => {
     unitNavigationHandler: () => {},
   };
 
+  // jsdom does not implement the ResizeObserver used by the discussion iframe.
+  const originalObserver = window.ResizeObserver;
+  afterAll(() => {
+    window.ResizeObserver = originalObserver;
+  });
+
   beforeAll(async () => {
+    window.ResizeObserver = jest.fn(() => ({ observe: jest.fn(), disconnect: jest.fn() }));
     store = await initializeTestStore();
     const { courseware, models } = store.getState();
     const { courseId, sequenceId } = courseware;
@@ -156,22 +163,16 @@ describe('Course', () => {
   it('handles click to open/close discussions sidebar', async () => {
     await setupDiscussionSidebar();
 
-    // Robbo: awaited — left floating, its 1 s timeout rejected inside a later test under load (flaky).
-    await waitFor(() => {
-      expect(screen.getByTestId('sidebar-DISCUSSIONS')).toBeInTheDocument();
-      expect(screen.getByTestId('sidebar-DISCUSSIONS')).not.toHaveClass('d-none');
+    const sidebar = 'sidebar-DISCUSSIONS';
+    expect(await screen.findByTestId(sidebar)).not.toHaveClass('d-none');
 
-      // Robbo: the trigger is rendered twice, in the mobile toolbar (below xl) and the desktop one (a09914b7).
-      const [discussionsTrigger] = screen.getAllByRole('button', { name: /Show discussions tray/i });
-      expect(discussionsTrigger).toBeInTheDocument();
-      fireEvent.click(discussionsTrigger);
+    // The trigger is rendered in both the mobile and desktop toolbars.
+    const trigger = () => screen.getAllByRole('button', { name: /Show discussions tray/i })[0];
+    fireEvent.click(trigger());
+    await waitFor(() => expect(screen.queryByTestId(sidebar)).not.toBeInTheDocument());
 
-      expect(screen.queryByTestId('sidebar-DISCUSSIONS')).not.toBeInTheDocument();
-
-      fireEvent.click(discussionsTrigger);
-
-      expect(screen.queryByTestId('sidebar-DISCUSSIONS')).toBeInTheDocument();
-    });
+    fireEvent.click(trigger());
+    expect(await screen.findByTestId(sidebar)).toBeInTheDocument();
   });
 
   it('displays discussions sidebar when unit changes', async () => {
