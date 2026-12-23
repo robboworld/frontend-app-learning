@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
 
 jobs:
   tests:
@@ -27,8 +27,8 @@ jobs:
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version-file: '.nvmrc'
-        cache: npm
-    - run: make validate.ci
+    - uses: robboworld/openedx-platform/.github/actions/npm-ci@c941483fd883c2084c71d26082f481c68d20b206
+    - run: make validate
     - name: Archive code coverage results
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
@@ -37,7 +37,7 @@ jobs:
   coverage:
     runs-on: ubuntu-latest
     env:
-      UPLOAD_CODECOV: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/master' || secrets.CODECOV_TOKEN != '' }}
+      UPLOAD_CODECOV: ${{ github.event_name != 'pull_request' && secrets.CODECOV_TOKEN != '' }}
     needs: tests
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -47,12 +47,20 @@ jobs:
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: code-coverage-report
-    - name: Skip Codecov upload without a token
+    - name: Keep coverage locally for PRs or missing tokens
       if: env.UPLOAD_CODECOV != 'true'
-      run: echo '::notice::CODECOV_TOKEN is not configured. Keeping coverage in GitHub Actions.'
+      run: echo '::notice::Keeping coverage in GitHub Actions.'
     - name: Upload coverage
       if: env.UPLOAD_CODECOV == 'true'
       uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5
       with:
         fail_ci_if_error: true
         token: ${{ secrets.CODECOV_TOKEN }}
+
+  required:
+    name: ROBBO MFE
+    needs: tests
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.tests.result }}" = success
